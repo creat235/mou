@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমার ময়নার জন্য</title>
+    <style>
+        :root {
+            --primary-pink: #ffafbd;
+            --secondary-pink: #ffc3a0;
+            --text-color: #5d2a42;
+            --accent-color: #ff4bb4;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: var(--text-color);
+        }
+
+        /* Floating Hearts Container */
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 75, 180, 0.6);
+            animation: float 6s linear infinite;
+            font-size: 20px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 85%;
+            max-width: 450px;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .phase {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .phase.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2, p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        /* Buttons */
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 75, 180, 0.3);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #e03a9d;
+        }
+
+        /* Final Phase Glow */
+        .glow-text {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 10px #ff4b2b, 0 0 20px #ff4b2b, 0 0 30px #ff4b2b;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .hidden-text {
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="container">
+        <div class="phase active" id="phase1">
+            <p>হ্যালো ময়না কেমন আছো তুমি?<br>আমি তোমাকে খুব মিস করি।</p>
+            <button onclick="nextPhase(2)">Next</button>
+        </div>
+
+        <div class="phase" id="phase2">
+            <div id="click-section">
+                <button onclick="revealMessage()">Click Here</button>
+            </div>
+            <div id="secret-message" class="hidden-text">
+                <p>ময়না আমি তোমাকে খুব মিস করি,<br>তুমি কিছু মনে করো না,<br>আমি সত্যিই তোমাকে খুব ভালোবাসি।</p>
+                <p>আমি মাঝে মাঝে তোমাকে কষ্ট দেই<br>কিন্তু তোমাকে সত্যিই মন থেকে ভালোবাসি।</p>
+                <button onclick="nextPhase(3)">Next</button>
+            </div>
+        </div>
+
+        <div class="phase" id="phase3">
+            <p>আমার ময়না সত্যিই খুব সুন্দর।<br>ময়নার মতো কেউই হয় না।</p>
+            <p>আমার ময়না আমাকে খুব ভালোবাসে।<br>খুবই ভালোবাসে।</p>
+            <button onclick="nextPhase(4)">Next</button>
+        </div>
+
+        <div class="phase" id="phase4">
+            <div class="glow-text">
+                ময়না Love You ময়না ❤️
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Phase Switching Logic
+        function nextPhase(phaseNum) {
+            // Hide all phases
+            document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+            // Show target phase
+            document.getElementById('phase' + phaseNum).classList.add('active');
+        }
+
+        // Special logic for Phase 2 reveal
+        function revealMessage() {
+            document.getElementById('click-section').style.display = 'none';
+            document.getElementById('secret-message').style.display = 'block';
+        }
+
+        // Floating Hearts Animation logic
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            
+            document.getElementById('hearts-container').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
